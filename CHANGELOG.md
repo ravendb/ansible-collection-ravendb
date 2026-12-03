@@ -86,3 +86,9 @@ The full changelog is maintained in [changelogs/changelog.yml](./changelogs/chan
 - Rebuilt release tarball on Linux. Removed the executable bit (0755) that was present on every file in the 1.1.0 tarball, an artifact of building from a Windows/WSL `/mnt/c` path where files default to mode 0777. Shipped files are now mode 0644.
 - Added `build_ignore` to `galaxy.yml` to exclude developer-only files from the published tarball: `dist/`, `inventory.ini`, `.github/`, `.gitignore`, `scripts/`, scratch `*.txt` logs, and Python/editor junk.
 - No functional changes to modules, roles, or playbooks. Code is identical to 1.1.0.
+
+## [1.1.2] - 2026-12-03
+
+### Fixed
+- Reduced `requirements.txt` to only the actual controller-side Python runtime dependencies (`requests`, `ravendb`). Removed `ansible`, `molecule`, `molecule-plugins[docker]`, `ansible-lint`, and `yamllint`, which are testing/linting dependencies and are already installed inline by CI.
+- Resolves ACP inclusion feedback that the collection's controller requirements should not include the Ansible core itself, nor testing or linting toolchains.
