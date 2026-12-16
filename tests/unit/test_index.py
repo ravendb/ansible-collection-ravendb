@@ -3,7 +3,6 @@
 # https://www.gnu.org/licenses/gpl-3.0.txt)
 
 import os
-import sys
 from ravendb_test_driver import RavenTestDriver
 from unittest import TestCase
 
@@ -125,7 +124,7 @@ class TestReconcileState(TestCase):
         self.assertIn("Index 'test/index' created successfully.", r2.msg)
 
         database_maintenance = store.maintenance.for_database(store.database)
-        existing_indexes = database_maintenance.send(GetIndexesOperation(0, sys.maxsize))
+        existing_indexes = database_maintenance.send(GetIndexesOperation(0, 2147483647))
         index = existing_indexes[0]
 
         existing_maps = list(map(str.strip, index.maps)) if index.maps else []
@@ -148,7 +147,7 @@ class TestReconcileState(TestCase):
         self.assertIn("Index 'test/index' created successfully.", r2.msg)
 
         database_maintenance = store.maintenance.for_database(store.database)
-        existing_indexes = database_maintenance.send(GetIndexesOperation(0, sys.maxsize))
+        existing_indexes = database_maintenance.send(GetIndexesOperation(0, 2147483647))
         index = existing_indexes[0]
 
         existing_maps = sorted(list(map(str.strip, index.maps)) if index.maps else [])
@@ -172,7 +171,7 @@ class TestReconcileState(TestCase):
         self.assertIn("Index 'test/index' created successfully.", r2.msg)
 
         database_maintenance = store.maintenance.for_database(store.database)
-        existing_indexes = database_maintenance.send(GetIndexesOperation(0, sys.maxsize))
+        existing_indexes = database_maintenance.send(GetIndexesOperation(0, 2147483647))
         index = existing_indexes[0]
 
         existing_maps = list(map(str.strip, index.maps)) if index.maps else []
