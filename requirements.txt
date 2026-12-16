@@ -1,2 +1,2 @@
 requests>=2.20.0
-ravendb>=7.0.0
+ravendb>=7.2.11

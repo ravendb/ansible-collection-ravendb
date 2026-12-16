@@ -99,3 +99,11 @@ releases:
       - fixed:
           - Reduced `requirements.txt` to only the actual controller-side Python runtime dependencies (`requests`, `ravendb`). Removed `ansible`, `molecule`, `molecule-plugins[docker]`, `ansible-lint`, and `yamllint`, which are testing/linting dependencies and are already installed inline by CI.
           - Resolves ACP inclusion feedback that the collection's controller requirements should not include the Ansible core itself, nor testing or linting toolchains.
+
+  - name: "Fix GetIndexes against recent RavenDB server builds"
+    tag: "v1.1.3"
+    version: "1.1.3"
+    changes:
+      - fixed:
+          - Bumped the minimum pinned version of the `ravendb` Python client in `requirements.txt` from `>=7.0.0` to `>=7.2.11`. Older client versions built malformed `GetIndexes` URLs (pageSize sent without an `=` and set to `Int64.MaxValue`), which newer RavenDB servers reject with HTTP 500. Users on recent server builds could not create or reconcile indexes through the `ravendb.ravendb.index` module.
+          - Replaced `sys.maxsize` (Int64 max) with `2147483647` (Int32 max) as the pageSize argument to `GetIndexesOperation` in `plugins/module_utils/services/index_service.py`. Recent RavenDB server builds strict-parse the `pageSize` query-string header as Int32 and return HTTP 500 (`Could not parse header 'pageSize'`) when a larger value is sent, which blocked all create/update/delete operations in the `ravendb.ravendb.index` module. Also applied the same cap in the index unit tests.

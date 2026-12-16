@@ -7,8 +7,9 @@
 from __future__ import absolute_import, division, print_function
 __metaclass__ = type
 
-import sys
 from ansible_collections.ravendb.ravendb.plugins.module_utils.core import messages as msg
+
+_MAX_INT32 = 2147483647
 
 
 def _normalize_deployment_mode_value(value):
@@ -81,7 +82,7 @@ def create_dynamic_multimap_index(name, definition):
 
 def list_definitions(ctx, db_name):
     from ravendb.documents.operations.indexes import GetIndexesOperation
-    return ctx.maintenance_for_db(db_name).send(GetIndexesOperation(0, sys.maxsize)) or []
+    return ctx.maintenance_for_db(db_name).send(GetIndexesOperation(0, _MAX_INT32)) or []
 
 
 def get_definition(ctx, db_name, index_name):
